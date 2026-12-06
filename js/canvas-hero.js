@@ -1,349 +1,52 @@
-/**
- * Ultimate 3D Milky Way Space Background
- * - Multi-depth parallax starfield (mouse + slow auto drift, feels like flying through space)
- * - Soft diagonal galactic band
- * - Glowing galaxy core
- * - Occasional shooting stars for wow-factor
- * No grid, no connecting lines.
- */
-
-(function () {
-  'use strict';
-
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let animationFrameId;
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-  let time = 0;
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function isDarkTheme() {
-    return document.documentElement.getAttribute('data-theme') === 'dark';
-  }
-
-  // ---------- Galaxy core glow ----------
-  function drawGalaxyCore(dark, driftX, driftY) {
-    const cx = width * 0.78 + driftX * 14;
-    const cy = height * 0.32 + driftY * 14;
-    const r = Math.max(width, height) * 0.32;
-
-    const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    if (dark) {
-      gradient.addColorStop(0, 'rgba(219, 234, 254, 0.16)');
-      gradient.addColorStop(0.3, 'rgba(147, 197, 253, 0.10)');
-      gradient.addColorStop(0.6, 'rgba(96, 165, 250, 0.05)');
-      gradient.addColorStop(1, 'rgba(96, 165, 250, 0)');
-    } else {
-      gradient.addColorStop(0, 'rgba(219, 234, 254, 0.22)');
-      gradient.addColorStop(0.4, 'rgba(147, 197, 253, 0.10)');
-      gradient.addColorStop(1, 'rgba(147, 197, 253, 0)');
-    }
-    ctx.beginPath();
-    ctx.fillStyle = gradient;
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // ---------- Milky Way diagonal band ----------
-  function drawMilkyBand(dark, driftX, driftY) {
-    ctx.save();
-    ctx.translate(width * 0.5 + driftX * 6, height * 0.42 + driftY * 6);
-    ctx.rotate(-0.35);
-    const bandLength = Math.max(width, height) * 1.7;
-    const bandWidth = height * 0.58;
-
-    const gradient = ctx.createLinearGradient(0, -bandWidth / 2, 0, bandWidth / 2);
-    if (dark) {
-      gradient.addColorStop(0, 'rgba(147, 197, 253, 0)');
-      gradient.addColorStop(0.35, 'rgba(147, 197, 253, 0.05)');
-      gradient.addColorStop(0.5, 'rgba(199, 210, 254, 0.10)');
-      gradient.addColorStop(0.65, 'rgba(147, 197, 253, 0.05)');
-      gradient.addColorStop(1, 'rgba(147, 197, 253, 0)');
-    } else {
-      gradient.addColorStop(0, 'rgba(59, 130, 246, 0)');
-      gradient.addColorStop(0.5, 'rgba(96, 165, 250, 0.07)');
-      gradient.addColorStop(1, 'rgba(59, 130, 246, 0)');
-    }
-
-    ctx.filter = 'blur(30px)';
-    ctx.fillStyle = gradient;
-    ctx.fillRect(-bandLength / 2, -bandWidth / 2, bandLength, bandWidth);
-    ctx.filter = 'none';
-    ctx.restore();
-  }
-
-  // ---------- Nebula clouds ----------
-  function Nebula(opts) {
-    this.baseX = opts.x;
-    this.baseY = opts.y;
-    this.radius = opts.radius;
-    this.speedX = 0.00007 + Math.random() * 0.00005;
-    this.speedY = 0.00006 + Math.random() * 0.00005;
-    this.rangeX = 0.07 + Math.random() * 0.05;
-    this.rangeY = 0.07 + Math.random() * 0.05;
-    this.phase = Math.random() * Math.PI * 2;
-    this.parallax = 0.009;
-  }
-
-  Nebula.prototype.pos = function (t, mx, my) {
-    const x = (this.baseX + Math.sin(t * this.speedX + this.phase) * this.rangeX) * width
-      + mx * this.parallax * width;
-    const y = (this.baseY + Math.cos(t * this.speedY + this.phase) * this.rangeY) * height
-      + my * this.parallax * height;
-    return { x: x, y: y, r: this.radius * Math.max(width, height) };
-  };
-
-  const nebulas = [
-    new Nebula({ x: 0.16, y: 0.24, radius: 0.5 }),
-    new Nebula({ x: 0.85, y: 0.16, radius: 0.5 }),
-    new Nebula({ x: 0.55, y: 0.85, radius: 0.48 }),
-    new Nebula({ x: 0.28, y: 0.78, radius: 0.4 }),
-  ];
-
-  function getNebulaPalette() {
-    const dark = isDarkTheme();
-    if (dark) {
-      return [
-        'rgba(37, 99, 235, 0.18)',
-        'rgba(129, 140, 248, 0.14)',
-        'rgba(96, 165, 250, 0.16)',
-        'rgba(167, 139, 250, 0.10)',
-      ];
-    }
-    return [
-      'rgba(59, 130, 246, 0.09)',
-      'rgba(165, 180, 252, 0.08)',
-      'rgba(147, 197, 253, 0.09)',
-      'rgba(196, 181, 253, 0.06)',
-    ];
-  }
-
-  // ---------- Star layers (parallax depth, "flying through space" drift) ----------
-  function Star(depth) {
-    this.depth = depth; // 0 far -> 1 near
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
-    this.radius = 0.35 + depth * 1.6 + Math.random() * 0.5;
-    this.baseAlpha = 0.2 + depth * 0.55 + Math.random() * 0.15;
-    this.twinkleSpeed = 0.008 + Math.random() * 0.022;
-    this.twinklePhase = Math.random() * Math.PI * 2;
-  }
-
-  function buildStars() {
-    const stars = [];
-    const layers = [
-      { count: Math.floor((width * height) / 9000), depth: 0.12 },
-      { count: Math.floor((width * height) / 24000), depth: 0.45 },
-      { count: Math.floor((width * height) / 60000), depth: 0.85 },
-    ];
-    layers.forEach(function (layer) {
-      for (let i = 0; i < layer.count; i++) {
-        stars.push(new Star(layer.depth));
-      }
-    });
-
-    // Dense dust cluster concentrated along the diagonal milky band for authentic look
-    const bandDustCount = Math.floor((width * height) / 6000);
-    for (let i = 0; i < bandDustCount; i++) {
-      const s = new Star(0.08 + Math.random() * 0.15);
-      // Bias position toward the diagonal band (y = 0.42h line, tilted)
-      const t = Math.random();
-      const alongX = t * width;
-      const bandCenterY = height * 0.42 - (alongX - width * 0.5) * Math.tan(0.35);
-      const spread = (Math.random() - 0.5) * height * 0.32;
-      s.x = alongX;
-      s.y = bandCenterY + spread;
-      s.radius *= 0.7;
-      stars.push(s);
-    }
-
-    return stars;
-  }
-
-  let stars = buildStars();
-
-  // ---------- Shooting stars ----------
-  const shootingStars = [];
-  function spawnShootingStar() {
-    const startX = Math.random() * width * 0.9 + width * 0.05;
-    const startY = Math.random() * height * 0.4;
-    const angle = (Math.PI / 4) + (Math.random() * 0.5 - 0.25); // varied diagonal
-    const speed = 8 + Math.random() * 9;
-    const size = 0.9 + Math.random() * 1.2;
-    shootingStars.push({
-      x: startX,
-      y: startY,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: 0,
-      maxLife: 35 + Math.random() * 25,
-      length: 80 + Math.random() * 90,
-      size: size,
-    });
-  }
-
-  let nextShootIn = 40 + Math.random() * 60;
-
-  // ---------- Mouse parallax + slow auto drift ----------
-  let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-  window.addEventListener('mousemove', function (e) {
-    const rect = canvas.getBoundingClientRect();
-    mouse.targetX = ((e.clientX - rect.left) / width) * 2 - 1;
-    mouse.targetY = ((e.clientY - rect.top) / height) * 2 - 1;
-  });
-  window.addEventListener('mouseleave', function () {
-    mouse.targetX = 0;
-    mouse.targetY = 0;
-  });
-
-  function render() {
-    time++;
-    mouse.x += (mouse.targetX - mouse.x) * 0.04;
-    mouse.y += (mouse.targetY - mouse.y) * 0.04;
-
-    // Slow autonomous drift, like a ship gliding through space, layered on top of mouse parallax
-    const autoDriftX = Math.sin(time * 0.0006) * 1;
-    const autoDriftY = Math.cos(time * 0.0004) * 1;
-    const driftX = mouse.x + autoDriftX;
-    const driftY = mouse.y + autoDriftY;
-
-    ctx.clearRect(0, 0, width, height);
-    const dark = isDarkTheme();
-
-    // --- Nebula clouds ---
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.filter = 'blur(85px)';
-    const palette = getNebulaPalette();
-    nebulas.forEach(function (n, i) {
-      const p = n.pos(time, driftX, driftY);
-      const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-      gradient.addColorStop(0, palette[i % palette.length]);
-      gradient.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.beginPath();
-      ctx.fillStyle = gradient;
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.filter = 'none';
-
-    // --- Galaxy core + Milky band ---
-    drawGalaxyCore(dark, driftX, driftY);
-    drawMilkyBand(dark, driftX, driftY);
-    ctx.globalCompositeOperation = 'source-over';
-
-    // --- Star layers with parallax depth ---
-    const starColor = dark ? '255, 255, 255' : '37, 99, 235';
-    for (let i = 0; i < stars.length; i++) {
-      const s = stars[i];
-
-      const parallaxStrength = s.depth * 26;
-      const px = s.x + driftX * parallaxStrength;
-      const py = s.y + driftY * parallaxStrength;
-
-      const twinkle = (Math.sin(time * s.twinkleSpeed + s.twinklePhase) + 1) / 2;
-      const alpha = s.baseAlpha * (0.55 + twinkle * 0.45) * (dark ? 1 : 0.65);
-
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(${starColor}, ${alpha})`;
-      ctx.arc(px, py, s.radius, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (s.depth > 0.7) {
-        ctx.beginPath();
-        const glow = ctx.createRadialGradient(px, py, 0, px, py, s.radius * 4);
-        glow.addColorStop(0, `rgba(${starColor}, ${alpha * 0.35})`);
-        glow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glow;
-        ctx.arc(px, py, s.radius * 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // --- Shooting stars ---
-    nextShootIn--;
-    if (nextShootIn <= 0) {
-      spawnShootingStar();
-      if (Math.random() > 0.6) spawnShootingStar(); // occasional double
-      nextShootIn = 45 + Math.random() * 70;
-    }
-
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const sh = shootingStars[i];
-      sh.x += sh.vx;
-      sh.y += sh.vy;
-      sh.life++;
-
-      const progress = sh.life / sh.maxLife;
-      const fade = progress < 0.15 ? progress / 0.15 : 1 - (progress - 0.15) / 0.85;
-      const tailX = sh.x - sh.vx * (sh.length / (Math.hypot(sh.vx, sh.vy) || 1));
-      const tailY = sh.y - sh.vy * (sh.length / (Math.hypot(sh.vx, sh.vy) || 1));
-
-      const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
-      grad.addColorStop(0, `rgba(${starColor}, ${0.9 * fade})`);
-      grad.addColorStop(1, `rgba(${starColor}, 0)`);
-
-      ctx.beginPath();
-      ctx.strokeStyle = grad;
-      ctx.lineWidth = 1.4 * sh.size;
-      ctx.moveTo(sh.x, sh.y);
-      ctx.lineTo(tailX, tailY);
-      ctx.stroke();
-
-      // Bright head with soft glow
-      ctx.beginPath();
-      const headGlow = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, 6 * sh.size);
-      headGlow.addColorStop(0, `rgba(${starColor}, ${fade})`);
-      headGlow.addColorStop(1, `rgba(${starColor}, 0)`);
-      ctx.fillStyle = headGlow;
-      ctx.arc(sh.x, sh.y, 6 * sh.size, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.fillStyle = `rgba(${starColor}, ${fade})`;
-      ctx.arc(sh.x, sh.y, 1.6 * sh.size, 0, Math.PI * 2);
-      ctx.fill();
-
-      if (sh.life >= sh.maxLife || sh.x > width + 100 || sh.y > height + 100) {
-        shootingStars.splice(i, 1);
-      }
-    }
-
-    if (!prefersReducedMotion) {
-      animationFrameId = requestAnimationFrame(render);
-    }
-  }
-
-  let resizeTimeout;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(function () {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      stars = buildStars();
-      if (prefersReducedMotion) render();
-    }, 200);
-  });
-
-  if (!prefersReducedMotion) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            if (!animationFrameId) render();
-          } else {
-            cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(canvas);
-  } else {
-    render();
-  }
-})();
+/* Three.js background: lit steel and gold objects, pearls, moon orbit. Exposes window.setScene(a,b). */
+// Page-wide 3D scene: real lighting on gold and pearl objects
+try{
+var r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+var s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,80);cam.position.z=9;
+// studio reflection map (warm softboxes) so the metal catches light
+var ec=document.createElement('canvas');ec.width=ec.height=128;var cx=ec.getContext('2d'),gr=cx.createLinearGradient(0,0,0,128);
+gr.addColorStop(0,'#ffffff');gr.addColorStop(.45,'#c9d6ee');gr.addColorStop(.75,'#4c6598');gr.addColorStop(1,'#101a30');
+cx.fillStyle=gr;cx.fillRect(0,0,128,128);cx.fillStyle='rgba(255,255,255,.95)';cx.fillRect(20,20,40,18);cx.fillRect(80,50,30,12);
+var env=new THREE.CubeTexture([ec,ec,ec,ec,ec,ec]);env.needsUpdate=true;env.encoding=THREE.sRGBEncoding;
+var gold=new THREE.MeshStandardMaterial({color:0x9db3d8,metalness:1,roughness:.25,envMap:env,envMapIntensity:1.3});
+var rose=gold.clone();rose.color.setHex(0xe3b95a);
+var pearl=new THREE.MeshPhysicalMaterial({color:0xfffaf0,metalness:.1,roughness:.18,clearcoat:1,clearcoatRoughness:.1,envMap:env,envMapIntensity:.9});
+s.add(new THREE.AmbientLight(0xeaf0ff,.5));
+var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,5,7);s.add(key);
+var fill=new THREE.PointLight(0xffffff,1.1,40);fill.position.set(-6,-2,6);s.add(fill);
+var rim=new THREE.PointLight(0xffd27a,.9,30);rim.position.set(0,-5,-4);s.add(rim);
+var R=new THREE.Group(),Lg=new THREE.Group();s.add(R,Lg);
+var knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.15,.36,220,36,2,3),gold);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.05,24,160),rose),ring2=new THREE.Mesh(new THREE.TorusGeometry(1.7,.04,24,160),rose);
+ring.rotation.x=1.2;ring2.rotation.y=1;R.add(knot,ring,ring2);
+var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,0),gold);Lg.add(ico);
+var ring3=new THREE.Mesh(new THREE.TorusGeometry(1.9,.035,20,140),rose);ring3.rotation.x=1.9;Lg.add(ring3);
+var moon=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),pearl);moon.scale.setScalar(.2);Lg.add(moon);
+var fl=[],sg=new THREE.SphereGeometry(1,32,24),og=new THREE.OctahedronGeometry(1);
+function add(geo,mat,a){var m=new THREE.Mesh(geo,mat);m.position.set(a[0],a[1],a[2]);m.scale.setScalar(a[3]);s.add(m);fl.push({m:m,b:a[1],p:Math.random()*6,sp:.4+Math.random()*.6})}
+[[-2.6,2.4,-1,.32],[2.2,-2.6,-1,.26],[-1.2,-3,.5,.2],[5.4,2.2,-2,.4],[-5.6,-2.2,-1,.3],[1.4,3.2,-2,.18]].forEach(function(a){add(sg,pearl,a)});
+[[-3.4,-.2,-2,.3],[3,.8,-3,.25],[.6,-3.4,-1,.22],[-5.8,3,-3,.34],[5.8,-3.2,-2,.28],[-.8,3.8,-3,.2]].forEach(function(a){add(og,gold,a)});
+var n=500,pos=new Float32Array(n*3);for(var i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*(i%3==2?24:30);
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0x6f8fc8,size:.06,transparent:true,opacity:.75}));s.add(dust);
+window.setScene=function(a,b){gold.color.setHex(a);rose.color.setHex(b);dust.material.color.setHex(a)};
+var mx=0,my=0,sy=0,W=innerWidth;
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){var w=innerWidth,h=innerHeight;W=w;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+var tm=0;
+function loop(){tm+=.01;
+var max=Math.max(1,document.documentElement.scrollHeight-innerHeight);sy+=(scrollY/max-sy)*.06;
+var wide=W>760,sc=wide?1:.6;
+R.position.set(wide?4.3*Math.cos(sy*Math.PI*3):0,(wide?0:3.2)+Math.sin(sy*Math.PI*2)*1.2,0);R.scale.setScalar(sc);
+Lg.position.set(wide?-4.6*Math.cos(sy*Math.PI*3):0,(wide?.2:-3.2)-sy*1.5,0);Lg.scale.setScalar(sc);
+knot.rotation.x=tm*.5+sy*5;knot.rotation.y=tm*.7;ring.rotation.z=tm*.4;ring2.rotation.x=tm*.3;
+ico.rotation.y=tm*.5;ico.rotation.x=tm*.3+sy*4;ring3.rotation.z=tm*.5;moon.position.set(Math.cos(tm*2)*1.9,Math.sin(tm*1.3)*.5,Math.sin(tm*2)*1.9);
+fl.forEach(function(f){f.m.position.y=f.b+Math.sin(tm*f.sp*3+f.p)*.25;f.m.rotation.y+=.01});
+key.position.set(4*Math.cos(tm*.5)+mx*8,5-my*6,7);
+R.rotation.y+=(mx*.6-R.rotation.y)*.05;R.rotation.x+=(my*.5-R.rotation.x)*.05;
+dust.rotation.y=tm*.03;cam.position.z=9+sy*2;
+r.render(s,cam);if(!reduce)requestAnimationFrame(loop)}
+loop();
+}catch(e){}
