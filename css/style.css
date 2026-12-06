@@ -232,3 +232,8 @@ section>h2::after{content:"";display:block;width:70px;height:3px;margin:.8rem au
 /* Nav stays above page content */
 nav{z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent)}
 #pg{z-index:21}
+/* Hero: clear the sticky nav and centre the content */
+#hero{padding:6.5rem 5vw 4rem;min-height:calc(100vh - 56px);align-items:center;justify-content:center}
+#hero .hero-t{margin:0 auto}
+.ph{flex:0 0 auto}
+.ph img{object-position:50% 30%}
