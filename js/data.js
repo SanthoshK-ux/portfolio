@@ -29,13 +29,7 @@ summary:'B.Tech Artificial Intelligence and Data Science student (CGPA 8.1/10) w
 feat:['reflect','resume','students','weather'],
 snap:{t:'ReflectAI',s:'Full stack AI journal',k:[['React 19','TypeScript'],['Express','Token-verified API'],['SSE','Streamed Gemini']]},
 skills:[['Languages','JavaScript, TypeScript, Python, SQL, Java'],['Frontend','React, HTML5, CSS3, Tailwind CSS, Vite, Chart.js, Responsive Design'],['Backend','Node.js, Express, Flask, FastAPI, REST APIs, JWT Authentication, Server-Sent Events (SSE)'],['Databases','MySQL, SQLite, Firebase Cloud Firestore, SQLAlchemy'],['Tools & Platforms','Git, GitHub, Firebase Authentication, Swagger/OpenAPI, Vercel, Gemini and OpenAI APIs']]},
-wd:{label:'Web Developer',short:'Web Dev',head:'Web Developer | Frontend & Responsive Web Apps',titles:['Web Developer','Frontend & Responsive Web Apps'],open:'Web Developer internships',resume:'Santhosh_K_Web_Developer_Resume.pdf',
-lead:'I build responsive, interactive web interfaces with HTML, CSS, JavaScript, TypeScript and React.',
-summary:'B.Tech Artificial Intelligence and Data Science student (CGPA 8.1/10) who builds responsive, interactive web interfaces with HTML, CSS, JavaScript, TypeScript and React. Built a React + Tailwind AI journaling app and a framework-free interactive portfolio. Solved 400+ problems on CodeChef. Seeking a Web Developer internship.',
-feat:['portfolio','reflect','weather','resume'],
-snap:{t:'ReflectAI',s:'React frontend',k:[['React 19','TypeScript'],['Tailwind','Vite'],['SSE','Real-time UI']]},
-skills:[['Frontend','HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Tailwind CSS, Vite'],['UI & Visualization','Responsive Design, Three.js, Chart.js, Animations, Accessibility Basics'],['Web Fundamentals','SEO Basics (Open Graph, JSON-LD), REST API Integration, Form Handling'],['Backend Basics','Node.js, Express, Flask, FastAPI, Firebase'],['Tools','Git, GitHub, Vercel, VS Code, Python, SQL']]}
-},
+
 projects:[
 {id:'resume',name:'AI Resume Analyzer',cats:['AI & ML','Backend','Web'],repo:'AI-Resume-Analyzer',th:['#f7f9ff','#dde7ff','#2f5fd0','50%'],
 stack:{ai:'Python, Flask, NLP, Sentence-Transformers, Gemini/OpenAI',ds:'Python, scikit-learn, Sentence-Transformers, Gemini/OpenAI',da:'Python, NLP, Gemini/OpenAI APIs',fs:'Flask, MySQL, SQLAlchemy, JWT, JavaScript, Chart.js',wd:'HTML, CSS, JavaScript, Chart.js, Flask',def:'Python, NLP, Gemini/OpenAI APIs'},
