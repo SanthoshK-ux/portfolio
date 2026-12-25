@@ -44,7 +44,7 @@ GitHub Pages: Settings, Pages, branch `main`, folder `/ (root)`. Vercel or Netli
 
 ## Customise
 
-- **Text, skills, projects, roles:** edit `js/data.js`. Each project has `bul` (bullets per role), `stack` (per role), `repo` (GitHub repo name) and `th` (modal colours).
+- **Text, skills, projects, roles:** edit `js/data.js`. Each project has `bul` (bullets per role), `stack` (per role), `repo` (GitHub repo name), optional `live` (live app URL) and `th` (modal colours).
 - **Weather Dash Pro:** set `repo` in `js/data.js` to its repository name. It is empty, so the link opens your profile.
 - **Certificates:** add rows to the `C` array in `js/certificates.js`.
 - **Resumes:** replace the PDFs in `assets/resumes/`. Keep the file names or update `resume` in `js/data.js`.
