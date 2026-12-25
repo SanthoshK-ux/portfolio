@@ -15,7 +15,8 @@ var L=DATA.projects.map(function(p,i){var j=r.feat.indexOf(p.id);return [j>-1?j:
 $('pgrid').innerHTML=L.map(function(x){var p=x[1],f=r.feat.indexOf(p.id)>-1,bl=p.bul[k]||p.bul.def;
 return '<article class="t card" data-id="'+p.id+'" data-cats="'+p.cats.join('|')+'"><h3>'+p.name+(f?'<span class="badge">Featured</span>':'')+'</h3><div class="tag">'+(p.stack[k]||p.stack.def)+'</div><ul>'+bl.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'
 +(p.kp?'<div class="out"><div class="kp">'+p.kp.map(function(q){return '<div><strong>'+q[0]+'</strong><span>'+q[1]+'</span></div>'}).join('')+'</div></div>':'')
-+'<small class="sub" style="margin-top:.8rem">Click the card for details</small><a href="'+GH+p.repo+'" target="_blank" rel="noopener">View on GitHub</a></article>'}).join('');
++'<small class="sub" style="margin-top:.8rem">Click the card for details</small><a href="'+GH+p.repo+'" target="_blank" rel="noopener">View on GitHub</a>'
++(p.live?'<a href="'+p.live+'" target="_blank" rel="noopener">Try Live App</a>':'')+'</article>'}).join('');
 bindProjectCards();filter()}
 function filter(){var pc=document.querySelectorAll('#pgrid .card');pc.forEach(function(c){c.style.display=(cat=='All'||c.dataset.cats.split('|').indexOf(cat)>-1)?'':'none'});if(pc[0])pc[0].parentNode.scrollLeft=0}
 window.setRole=function(k){if(!R[k])return;cur=k;var r=R[k];
