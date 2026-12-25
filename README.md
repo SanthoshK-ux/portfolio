@@ -1,11 +1,11 @@
 # Santhosh K – Portfolio
- 
-Static, framework-free portfolio with **role-based views**. One site, five resumes: AI & ML Engineer, Data Scientist, Data & Business Analyst, Full Stack Developer and Web Developer. The hero, about text, skills, skill sphere, project order, project bullets and resume download all follow the selected role.
- 
+
+Static, framework-free portfolio with **role-based views**. One site, four resumes: AI & ML Engineer, Data Scientist, Data & Business Analyst and Full Stack Developer. The hero, about text, skills, skill sphere, project order, project bullets and resume download all follow the selected role.
+
 Share a role-specific link, for example `https://your-site/?role=fs` (`ai`, `ds`, `da`, `fs`, `wd`).
- 
+
 ## Structure
- 
+
 ```
 portfolio/
 ├── index.html              Main page: markup, SEO, Open Graph, JSON-LD
@@ -33,19 +33,18 @@ portfolio/
 │   └── resumes/            One PDF per role
 └── README.md
 ```
- 
+
 ## Run locally
- 
+
 Open `index.html`, or `python3 -m http.server 8000`.
- 
+
 ## Deploy
- 
+
 GitHub Pages: Settings, Pages, branch `main`, folder `/ (root)`. Vercel or Netlify: import the repo, no build step.
- 
+
 ## Customise
- 
+
 - **Text, skills, projects, roles:** edit `js/data.js`. Each project has `bul` (bullets per role), `stack` (per role), `repo` (GitHub repo name) and `th` (modal colours).
 - **Weather Dash Pro:** set `repo` in `js/data.js` to its repository name. It is empty, so the link opens your profile.
 - **Certificates:** add rows to the `C` array in `js/certificates.js`.
 - **Resumes:** replace the PDFs in `assets/resumes/`. Keep the file names or update `resume` in `js/data.js`.
- 
