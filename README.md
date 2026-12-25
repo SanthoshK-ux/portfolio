@@ -2,7 +2,7 @@
 
 Static, framework-free portfolio with **role-based views**. One site, four resumes: AI & ML Engineer, Data Scientist, Data & Business Analyst and Full Stack Developer. The hero, about text, skills, skill sphere, project order, project bullets and resume download all follow the selected role.
 
-Share a role-specific link, for example `https://your-site/?role=fs` (`ai`, `ds`, `da`, `fs`, `wd`).
+Share a role-specific link, for example `https://your-site/?role=fs` (`ai`, `ds`, `da`, `fs`).
 
 ## Structure
 
