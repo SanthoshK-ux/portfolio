@@ -4,7 +4,7 @@ function openP(c){var p=DATA.projects.filter(function(x){return x.id==c.dataset.
 mb.style.setProperty('--g','linear-gradient(135deg,'+t[0]+','+t[1]+' 70%,'+t[0]+')');mb.style.setProperty('--pa',t[2]);mb.style.setProperty('--r',t[3]);
 var h='<span class="sh"></span><span class="sh sh2"></span><div class="cb"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
 [].forEach.call(c.children,function(n){if(n.tagName!='A'&&n.tagName!='SMALL')h+=n.outerHTML});
-h+='<div class="chips">'+p.chips.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+c.querySelector('a').outerHTML;
+h+='<div class="chips">'+p.chips.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+[].map.call(c.querySelectorAll('a'),function(a){return a.outerHTML}).join('');
 mc.innerHTML=h;mb.scrollTop=0;mb.style.transform='';md.hidden=false;document.body.style.overflow='hidden';document.getElementById('mx').focus()}
 function closeP(){md.hidden=true;if(sl.hidden)document.body.style.overflow='';if(last)last.focus()}
 function bindProjectCards(){document.querySelectorAll('#projects .card').forEach(function(c){c.tabIndex=0;c.setAttribute('role','button');
