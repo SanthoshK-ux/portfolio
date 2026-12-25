@@ -1,3 +1,23 @@
 /* Responsive breakpoints (loaded after style.css) */
 @media (max-width:600px){#hero{min-height:80vh}section{padding:3.5rem 5vw}}
 @media (max-width:700px){#about,#contact{display:block}#about .ap{max-width:240px;margin:0 auto 1.5rem}#contact>.ct{margin-top:1.2rem}}
+@media (max-width:600px){nav{gap:.5rem;padding:.6rem 4vw}nav b{white-space:nowrap;font-size:1rem}#kb{display:none}#nv{flex:1;min-width:0;gap:.9rem}.rsw{border-radius:26px;padding:.6rem}}
+
+@media (max-width:760px){
+nav b{display:none}
+nav #nv{flex:1;justify-content:flex-start;gap:1rem;padding:.15rem .1rem;scrollbar-width:none}
+nav #nv::-webkit-scrollbar{display:none}
+.hero-t{width:100%;max-width:100%}
+.rsw{width:calc(100vw - 2.5rem);max-width:none;overflow:hidden}
+#rs{max-width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:.15rem;scrollbar-width:none}
+#rs::-webkit-scrollbar{display:none}
+#rs button{flex:0 0 auto}
+#hero h1{max-width:100%;font-size:clamp(2.2rem,11vw,3rem);overflow-wrap:normal}
+.lead{font-size:.98rem}
+.btns{width:100%;gap:.55rem}
+.btns .btn{flex:1 1 calc(50% - .55rem);justify-content:center;text-align:center}
+.ph{width:168px;height:168px}
+.pill{font-size:.82rem}
+.snap{max-width:100%}
+.snap .kp{justify-content:space-between;gap:.4rem}
+}
