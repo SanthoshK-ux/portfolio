@@ -1,6 +1,6 @@
 /* Role-based views: hero, about, skills, sphere, projects and resume links follow the selected role. Loaded last. */
 (function(){
-var R=DATA.roles,K=['ai','ds','da','fs','wd'],cur='ai',cat='All',$=function(i){return document.getElementById(i)};
+var R=DATA.roles,K=['ai','ds','da','fs'],cur='ai',cat='All',$=function(i){return document.getElementById(i)};
 var GH=DATA.profile.gh+'/';
 function words(r){var w=[];r.skills.forEach(function(g){g[1].replace(/\([^)]*\)/g,'').split(',').forEach(function(x){x=x.trim();if(x&&w.indexOf(x)<0)w.push(x)})});return w.slice(0,30)}
 function snap(r){var s=r.snap,h='<p><b>'+s.t+'</b> <span class="sub">'+s.s+'</span></p>';
