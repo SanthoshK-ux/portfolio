@@ -1,5 +1,6 @@
 /* Core: shared state, 3D tilt, reveal, scroll spy, theme, progress bar. Loaded first. */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(matchMedia('(prefers-color-scheme: dark)').matches&&!document.documentElement.dataset.theme)document.documentElement.dataset.theme='dark';
 function tilt(c){if(reduce)return;c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='rotateY('+x*14+'deg) rotateX('+-y*14+'deg) translateZ(8px)';c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')});c.addEventListener('pointerleave',function(){c.style.transform=''})}
 // 3D tilt with glare on every panel
 document.querySelectorAll('.t').forEach(tilt);
