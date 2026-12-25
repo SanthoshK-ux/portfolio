@@ -31,7 +31,7 @@ snap:{t:'ReflectAI',s:'Full stack AI journal',k:[['React 19','TypeScript'],['Exp
 skills:[['Languages','JavaScript, TypeScript, Python, SQL, Java'],['Frontend','React, HTML5, CSS3, Tailwind CSS, Vite, Chart.js, Responsive Design'],['Backend','Node.js, Express, Flask, FastAPI, REST APIs, JWT Authentication, Server-Sent Events (SSE)'],['Databases','MySQL, SQLite, Firebase Cloud Firestore, SQLAlchemy'],['Tools & Platforms','Git, GitHub, Firebase Authentication, Swagger/OpenAPI, Vercel, Gemini and OpenAI APIs']]}
 },
 projects:[
-{id:'resume',name:'AI Resume Analyzer',cats:['AI & ML','Backend','Web'],repo:'AI-Resume-Analyzer',live:'https://resume-analyzer-siu2.onrender.com/',th:['#f7f9ff','#dde7ff','#2f5fd0','50%'],
+{id:'resume',name:'AI Resume Analyzer',cats:['AI & ML','Backend','Web'],repo:'resume-analyzer',live:'https://resume-analyzer-siu2.onrender.com/',th:['#f7f9ff','#dde7ff','#2f5fd0','50%'],
 stack:{ai:'Python, Flask, NLP, Sentence-Transformers, Gemini/OpenAI',ds:'Python, scikit-learn, Sentence-Transformers, Gemini/OpenAI',da:'Python, NLP, Gemini/OpenAI APIs',fs:'Flask, MySQL, SQLAlchemy, JWT, JavaScript, Chart.js',def:'Python, NLP, Gemini/OpenAI APIs'},
 bul:{ai:['Built a full-stack tool that scores resumes, matches job descriptions, finds skill gaps and generates interview questions.','Implemented rule-based ATS scoring across 6 criteria and semantic matching with sentence-transformers and a TF-IDF fallback.','Integrated Gemini and OpenAI APIs for structured feedback, with a rule-based fallback.'],
 ds:['Implemented semantic matching between resumes and job descriptions with sentence-transformers and a TF-IDF fallback.','Built rule-based ATS scoring across 6 criteria, skill-gap analysis and LLM-generated feedback.'],
