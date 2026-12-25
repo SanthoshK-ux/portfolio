@@ -1,9 +1,8 @@
-/* Draggable 3D skill sphere. */
-// 3D skill sphere (drag to spin)
+/* Draggable 3D skill sphere. setSphere(words) swaps the words (used by the role switcher). */
 (function(){var el=document.getElementById('sph');if(!el)return;
-var W=['Python','SQL','Java','TypeScript','HTML','Machine Learning','NLP','TF-IDF','Sentence-Transformers','LLM APIs','Gemini','OpenAI','Power BI','Tableau','Excel','DAX','Power Query','FastAPI','REST APIs','SQLite','MySQL','Firebase','Cloud Firestore','Git','GitHub','EDA','Statistics','Data Cleaning','Dashboards','KPI Tracking'],n=W.length,pts=[],nodes=[];
-W.forEach(function(t,i){var y=1-i/(n-1)*2,rd=Math.sqrt(1-y*y),th=i*2.399963;pts.push([Math.cos(th)*rd,y,Math.sin(th)*rd]);var d=document.createElement('span');d.className='w';d.textContent=t;el.appendChild(d);nodes.push(d)});
-var ax=.002,ay=.006,drag=false,lx=0,ly=0;
+var pts=[],nodes=[],ax=.002,ay=.006,drag=false,lx=0,ly=0;
+window.setSphere=function(W){el.innerHTML='';pts=[];nodes=[];var n=W.length;
+W.forEach(function(t,i){var y=n>1?1-i/(n-1)*2:0,rd=Math.sqrt(1-y*y),th=i*2.399963;pts.push([Math.cos(th)*rd,y,Math.sin(th)*rd]);var d=document.createElement('span');d.className='w';d.textContent=t;el.appendChild(d);nodes.push(d)})};
 el.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
 el.addEventListener('pointermove',function(e){if(drag){ay=(e.clientX-lx)*.0009;ax=-(e.clientY-ly)*.0009;lx=e.clientX;ly=e.clientY}});
 el.addEventListener('pointerup',function(){drag=false;el.style.cursor='grab'});
