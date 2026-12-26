@@ -61,7 +61,7 @@ bul:{fs:['Built a Flask web app with HTML/CSS/JS pages that show live weather da
 {id:'portfolio',name:'Personal Portfolio Website',cats:['Web'],repo:'portfolio',th:['#fbf8ee','#efe2bd','#a8741a','8%'],
 stack:{def:'HTML, CSS, JavaScript'},
 bul:{def:['Built a framework-free portfolio with role-based views, a draggable skill sphere, project detail windows and a Ctrl/Cmd + K command palette.','Added a searchable certificate grid, theme support, responsive breakpoints, SEO metadata (Open Graph, JSON-LD) and a print-ready resume page.']},chips:['Role-based views','Command palette','Skill sphere','Certificate search','Responsive design','SEO metadata']},
-{id:'movie',name:'Movie Ticket Booking',cats:['Web'],repo:'',live:'https://movieticketbooking-of1n.onrender.com',th:['#fff8f5','#f6ddd0','#b4442a','12%'],
+{id:'movie',pin:1,name:'Movie Ticket Booking',cats:['Web'],repo:'',live:'https://movieticketbooking-of1n.onrender.com',th:['#fff8f5','#f6ddd0','#b4442a','12%'],
 stack:{def:'Web application, deployed on Render'},
 bul:{def:['Built a movie ticket booking web application and deployed it live on Render.','Open the live app to see it in action.']},chips:['Live deployment','Movie booking','Render hosting']}
 ]};
