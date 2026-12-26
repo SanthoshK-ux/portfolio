@@ -12,6 +12,7 @@ function skills(r){var g=$('sk');g.innerHTML=r.skills.map(function(s){return '<b
 [].forEach.call(g.children,function(f){f.onclick=function(){f.classList.toggle('on')}})}
 function projects(k){var r=R[k];
 var L=DATA.projects.map(function(p,i){var j=r.feat.indexOf(p.id);return [j>-1?j:50+i,p]}).sort(function(a,b){return a[0]-b[0]});
+DATA.projects.forEach(function(p){if(p.pin==null)return;for(var i=0;i<L.length;i++)if(L[i][1]===p){L.splice(p.pin,0,L.splice(i,1)[0]);break}});
 $('pgrid').innerHTML=L.map(function(x){var p=x[1],f=r.feat.indexOf(p.id)>-1,bl=p.bul[k]||p.bul.def;
 return '<article class="t card" data-id="'+p.id+'" data-cats="'+p.cats.join('|')+'"><h3>'+p.name+(f?'<span class="badge">Featured</span>':'')+'</h3><div class="tag">'+(p.stack[k]||p.stack.def)+'</div><ul>'+bl.map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul>'
 +(p.kp?'<div class="out"><div class="kp">'+p.kp.map(function(q){return '<div><strong>'+q[0]+'</strong><span>'+q[1]+'</span></div>'}).join('')+'</div></div>':'')
