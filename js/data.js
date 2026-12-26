@@ -26,7 +26,7 @@ skills:[['BI & Visualization','Power BI, Tableau, DAX, Power Query'],['Spreadshe
 fs:{label:'Full Stack Developer',short:'Full Stack',head:'Full Stack Developer | React, Node.js & Python',titles:['Full Stack Developer','React, Node.js & Python'],open:'Full Stack Developer internships',resume:'Santhosh_K_Full_Stack_Developer_Resume.pdf',
 lead:'I build full-stack apps with React, TypeScript, Express, Flask and FastAPI, from Firebase auth to streamed AI responses.',
 summary:'B.Tech Artificial Intelligence and Data Science student (CGPA 8.1/10) who builds full-stack web applications with React, TypeScript, Express, Flask and FastAPI. Built ReflectAI, an AI journaling platform with Firebase authentication and streamed Gemini responses, and an AI Resume Analyzer with JWT authentication and MySQL. Solved 400+ problems on CodeChef. Seeking a Full Stack Developer internship.',
-feat:['reflect','resume','students','weather'],
+feat:['reflect','resume','movie','students','weather'],
 snap:{t:'ReflectAI',s:'Full stack AI journal',k:[['React 19','TypeScript'],['Express','Token-verified API'],['SSE','Streamed Gemini']]},
 skills:[['Languages','JavaScript, TypeScript, Python, SQL, Java'],['Frontend','React, HTML5, CSS3, Tailwind CSS, Vite, Chart.js, Responsive Design'],['Backend','Node.js, Express, Flask, FastAPI, REST APIs, JWT Authentication, Server-Sent Events (SSE)'],['Databases','MySQL, SQLite, Firebase Cloud Firestore, SQLAlchemy'],['Tools & Platforms','Git, GitHub, Firebase Authentication, Swagger/OpenAPI, Vercel, Gemini and OpenAI APIs']]}
 },
@@ -60,5 +60,8 @@ stack:{fs:'Flask, HTML, CSS, JavaScript, Weather API',def:'Flask, HTML, CSS, Jav
 bul:{fs:['Built a Flask web app with HTML/CSS/JS pages that show live weather data from an external API, with error pages and environment-based configuration.'],def:['Built a Flask web app that shows live weather data from an external API, with error handling.']},chips:['Live weather data','REST API integration','Search form','Map page','Error handling']},
 {id:'portfolio',name:'Personal Portfolio Website',cats:['Web'],repo:'portfolio',th:['#fbf8ee','#efe2bd','#a8741a','8%'],
 stack:{def:'HTML, CSS, JavaScript'},
-bul:{def:['Built a framework-free portfolio with role-based views, a draggable skill sphere, project detail windows and a Ctrl/Cmd + K command palette.','Added a searchable certificate grid, theme support, responsive breakpoints, SEO metadata (Open Graph, JSON-LD) and a print-ready resume page.']},chips:['Role-based views','Command palette','Skill sphere','Certificate search','Responsive design','SEO metadata']}
+bul:{def:['Built a framework-free portfolio with role-based views, a draggable skill sphere, project detail windows and a Ctrl/Cmd + K command palette.','Added a searchable certificate grid, theme support, responsive breakpoints, SEO metadata (Open Graph, JSON-LD) and a print-ready resume page.']},chips:['Role-based views','Command palette','Skill sphere','Certificate search','Responsive design','SEO metadata']},
+{id:'movie',name:'Movie Ticket Booking',cats:['Web'],repo:'',live:'https://movieticketbooking-of1n.onrender.com',th:['#fff8f5','#f6ddd0','#b4442a','12%'],
+stack:{def:'Web application, deployed on Render'},
+bul:{def:['Built a movie ticket booking web application and deployed it live on Render.','Open the live app to see it in action.']},chips:['Live deployment','Movie booking','Render hosting']}
 ]};
